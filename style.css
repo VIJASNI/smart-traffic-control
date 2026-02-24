@@ -1,0 +1,793 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary: #3498db;
+    --success: #2ecc71;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --dark: #2c3e50;
+    --light: #ecf0f1;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.status-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    backdrop-filter: blur(5px);
+}
+
+/* Dashboard Cards */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.card-header i {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.card-header h3 {
+    margin: 0;
+    color: var(--dark);
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn.start {
+    background: var(--success);
+    color: white;
+}
+
+.btn.stop {
+    background: var(--danger);
+    color: white;
+}
+
+.btn.reset {
+    background: var(--warning);
+    color: white;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Control Group */
+.control-group {
+    margin-bottom: 20px;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.density-select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.density-select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toggle-switch input[type="checkbox"] {
+    width: 50px;
+    height: 24px;
+    appearance: none;
+    background: #dee2e6;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.toggle-switch input[type="checkbox"]:checked {
+    background: var(--success);
+}
+
+.toggle-switch input[type="checkbox"]::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s;
+}
+
+.toggle-switch input[type="checkbox"]:checked::before {
+    transform: translateX(26px);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-item.north { background: #e3f2fd; }
+.stat-item.south { background: #e8f5e9; }
+.stat-item.east { background: #fff3e0; }
+.stat-item.west { background: #fce4ec; }
+
+.stat-item i {
+    font-size: 1.2rem;
+}
+
+.stat-item .direction {
+    font-weight: 600;
+    flex: 1;
+}
+
+.stat-item .count {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stat-item .sensor {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 0.8rem;
+    color: var(--success);
+    animation: pulse 1s infinite;
+}
+
+/* Signal Info */
+.signal-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.signal {
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.signal.north { background: var(--primary); color: white; }
+.signal.south { background: var(--success); color: white; }
+.signal.east { background: var(--warning); color: white; }
+.signal.west { background: var(--danger); color: white; }
+
+.signal-light {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    animation: blink 1s infinite;
+}
+
+.timer-box {
+    background: var(--dark);
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+}
+
+.timer-box h4 {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.timer {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Congestion Info */
+.congestion-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.level {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.level.low { background: var(--success); color: white; }
+.level.medium { background: var(--warning); color: white; }
+.level.high { background: var(--danger); color: white; }
+
+/* Emergency Panel */
+.emergency-header {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+}
+
+.emergency-header i {
+    color: white;
+}
+
+.emergency-btns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.emergency-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.emergency-btn.north-btn { background: var(--primary); color: white; }
+.emergency-btn.south-btn { background: var(--success); color: white; }
+.emergency-btn.east-btn { background: var(--warning); color: white; }
+.emergency-btn.west-btn { background: var(--danger); color: white; }
+
+.emergency-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.emergency-status {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.emergency-status.active {
+    background: #ffebee;
+    color: var(--danger);
+    animation: emergencyPulse 1s infinite;
+}
+
+.auto-emergency {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #dee2e6;
+}
+
+.auto-emergency label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+/* Intersection */
+.intersection-container {
+    margin: 40px 0;
+}
+
+.intersection-container h2 {
+    margin-bottom: 20px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.intersection-wrapper {
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(135deg, #2d3436, #636e72);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+}
+
+.intersection {
+    width: 700px;
+    height: 700px;
+    position: relative;
+    background: #34495e;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* Roads */
+.road {
+    position: absolute;
+    background: #2c3e50;
+}
+
+.road.horizontal {
+    width: 100%;
+    height: 140px;
+    top: 280px;
+    background: linear-gradient(90deg, #2c3e50, #34495e, #2c3e50);
+}
+
+.road.vertical {
+    width: 140px;
+    height: 100%;
+    left: 280px;
+    background: linear-gradient(180deg, #2c3e50, #34495e, #2c3e50);
+}
+
+/* Lane Markings */
+.center-line {
+    position: absolute;
+    z-index: 1;
+}
+
+.center-line.horizontal {
+    width: 100%;
+    height: 6px;
+    top: 347px;
+    background: repeating-linear-gradient(
+        90deg,
+        #fff,
+        #fff 20px,
+        transparent 20px,
+        transparent 40px
+    );
+}
+
+.center-line.vertical {
+    width: 6px;
+    height: 100%;
+    left: 347px;
+    background: repeating-linear-gradient(
+        180deg,
+        #fff,
+        #fff 20px,
+        transparent 20px,
+        transparent 40px
+    );
+}
+
+/* Traffic Lights */
+.traffic-light {
+    position: absolute;
+    z-index: 20;
+}
+
+.light-box {
+    width: 50px;
+    height: 140px;
+    background: linear-gradient(135deg, #2d3436, #636e72);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 15px 0;
+    border: 3px solid #ecf0f1;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.light {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #7f8c8d;
+    transition: all 0.3s;
+}
+
+.light.red.active {
+    background: #e74c3c;
+    box-shadow: 0 0 30px #e74c3c;
+}
+
+.light.yellow.active {
+    background: #f1c40f;
+    box-shadow: 0 0 30px #f1c40f;
+}
+
+.light.green.active {
+    background: #2ecc71;
+    box-shadow: 0 0 30px #2ecc71;
+}
+
+.traffic-light.north { top: 40px; left: 325px; }
+.traffic-light.south { bottom: 40px; right: 325px; transform: rotate(180deg); }
+.traffic-light.east { right: 40px; top: 325px; transform: rotate(90deg); }
+.traffic-light.west { left: 40px; bottom: 325px; transform: rotate(270deg); }
+
+/* Direction Labels */
+.direction {
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.5);
+    padding: 8px 20px;
+    border-radius: 25px;
+    z-index: 10;
+}
+
+.direction.north { top: 15px; left: 50%; transform: translateX(-50%); }
+.direction.south { bottom: 15px; left: 50%; transform: translateX(-50%); }
+.direction.east { right: 15px; top: 50%; transform: translateY(-50%); }
+.direction.west { left: 15px; top: 50%; transform: translateY(-50%); }
+
+/* Flow Indicators */
+.flow-indicator {
+    position: absolute;
+    width: 100px;
+    padding: 5px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 15;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+#north-flow { top: 100px; left: 300px; }
+#south-flow { bottom: 100px; left: 300px; }
+#east-flow { top: 300px; right: 100px; }
+#west-flow { top: 300px; left: 100px; }
+
+/* Vehicles */
+.vehicles-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.vehicle {
+    position: absolute;
+    width: 50px;
+    height: 25px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border: 2px solid #1f618d;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+    z-index: 6;
+}
+
+.vehicle.emergency {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    border-color: #922b21;
+    animation: emergencyFlash 1s infinite;
+}
+
+.vehicle::before {
+    content: '🚗';
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.5));
+}
+
+.vehicle.emergency::before {
+    content: '🚑';
+    animation: bounce 0.5s infinite alternate;
+}
+
+/* Analytics Section */
+.analytics-section {
+    margin: 40px 0;
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.analytics-section h2 {
+    margin-bottom: 20px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chart-container {
+    height: 300px;
+    margin-bottom: 30px;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-box {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stat-box h4 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.stat-box div {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Info Panel */
+.info-panel {
+    margin-top: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, #a8e6cf, #d4edda);
+    border-radius: 20px;
+}
+
+.info-panel h2 {
+    margin-bottom: 20px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.algo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.algo-item {
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+.algo-item i {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.algo-item h4 {
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.algo-item p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Status Message */
+.status-message {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    background: var(--dark);
+    color: white;
+    font-weight: 600;
+    display: none;
+    animation: slideIn 0.3s;
+    z-index: 1000;
+}
+
+.status-message.show {
+    display: block;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes emergencyFlash {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-3px); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+    
+    .algo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .intersection {
+        width: 500px;
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .algo-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+}
